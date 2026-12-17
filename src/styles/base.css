@@ -1,0 +1,234 @@
+:root {
+  /* Surfaces */
+  --paper: #f6f2ea;
+  --paper-deep: #ece6da;
+  --card: #fffdf9;
+  /* Text */
+  --ink: #16161a;
+  --ink-2: #4a4a52;
+  --ink-3: #7c7c84;
+  /* Hairlines and soft shadows */
+  --line: rgba(22, 22, 26, 0.09);
+  --line-strong: rgba(22, 22, 26, 0.24);
+  --edge: rgba(22, 22, 26, 0.12);
+  --stroke: 1px solid var(--edge);
+  --hard: 0 1px 2px rgba(22, 22, 26, 0.04), 0 14px 34px -22px rgba(22, 22, 26, 0.22);
+  --hard-s: 0 1px 2px rgba(22, 22, 26, 0.05), 0 8px 18px -12px rgba(22, 22, 26, 0.2);
+  --hard-l: 0 2px 4px rgba(22, 22, 26, 0.04), 0 30px 60px -30px rgba(22, 22, 26, 0.3);
+  /* Fill: buttons and chosen options. Cobalt is the brand colour; each category adds its own (see --cat). */
+  --cobalt: #3245c8;
+  --cobalt-deep: #26369f;
+  --zest: #e4f2b0;
+  /* Film grain for colour blocks: fine noise, multiplied in. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* The six-colour stripe used as the brand mark on page headings. */
+  --rainbow: linear-gradient(90deg, #f4c6d8 0 16.6%, #f5d2ad 0 33.3%, #f3e3a8 0 50%, #dfebb4 0 66.6%, #bfe4da 0 83.3%, #d0d6f3 0);
+  --fill: #3245c8;
+  --on-fill: #ffffff;
+  --accent: #3245c8;
+  --accent-strong: #26369f;
+  --accent-text: #3245c8;
+  --accent-soft: rgba(50, 69, 200, 0.08);
+  --accent-ink: #ffffff;
+  --lilac: #9b8cff;
+  --sky: #7ab8ff;
+  --sun: #f0b44c;
+  --pink: #d9446f;
+  --moss: #23663f;
+  --moss-soft: rgba(35, 102, 63, 0.09);
+  --amber: #8a5a00;
+  --amber-soft: rgba(240, 180, 76, 0.18);
+  --focus: #3245c8;
+  --radius: 22px;
+  --radius-s: 12px;
+  --shadow: var(--hard);
+  --display: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --maxw: 1160px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #0f1014;
+  --paper-deep: #1b1b1e;
+  --card: #17181e;
+  --ink: #f3f0e8;
+  --ink-2: #b9b6ae;
+  --ink-3: #87857f;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --edge: rgba(255, 255, 255, 0.12);
+  --hard: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 40px -26px rgba(0, 0, 0, 0.8);
+  --hard-s: 0 10px 20px -14px rgba(0, 0, 0, 0.7);
+  --hard-l: 0 36px 70px -32px rgba(0, 0, 0, 0.9);
+  --cobalt: #2d3db0;
+  --cobalt-deep: #3245c8;
+  --fill: #4a5bd6;
+  --on-fill: #ffffff;
+  --accent: #7d8be0;
+  --accent-strong: #8b9dff;
+  --accent-text: #9aa6ea;
+  --accent-soft: rgba(125, 139, 224, 0.12);
+  --accent-ink: #141416;
+  --pink: #ff7d9f;
+  --moss: #8fd9ac;
+  --moss-soft: rgba(143, 217, 172, 0.09);
+  --amber: #f0c674;
+  --amber-soft: rgba(240, 180, 76, 0.12);
+  --focus: #9aa6ea;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* The accent serif has one weight: never fake a bold for it. */
+  font-synthesis: none;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+dl,
+dd {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Headings are focused by script after navigation so screen readers announce the page. */
+h1[tabindex='-1']:focus,
+main[tabindex='-1']:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: top 0.15s;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.icon {
+  flex: none;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+.small {
+  font-size: 0.8125rem;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  width: min(100% - 40px, var(--maxw));
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Each hobby has its own soft colour, always with dark text on it. */
+.tone-sketching { --cat: #f4c6d8; }
+.tone-watercolour { --cat: #c4def4; }
+.tone-calligraphy { --cat: #f3e3a8; }
+.tone-embroidery { --cat: #f5d2ad; }
+.tone-crochet { --cat: #dcd1f3; }
+.tone-photography { --cat: #bfe4da; }
+.tone-guitar { --cat: #f3c6b6; }
+.tone-bouldering { --cat: #dfebb4; }
+.tone-running { --cat: #f2c0cb; }
+.tone-sourdough { --cat: #f1dcc4; }
+.tone-chess { --cat: #d0d6f3; }
+.tone-herbs { --cat: #cce5bd; }
