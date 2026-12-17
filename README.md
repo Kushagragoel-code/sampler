@@ -27,6 +27,11 @@ Settings in `.env` (never commit it):
 | `API_PORT` / `PORT` | API port in development / production |
 | `DATA_DIR` | Where the SQLite database lives, default `data/` |
 
+## Deploying
+
+- **Vercel (static site):** import the repo and deploy; `vercel.json` sets the build. Vercel hosts only the site, so the build is told to skip the server (`__STATIC_HOST__` in `vite.config.ts`). Everything works and saves on the device; accounts, cloud saving and AI show a short note instead. All server code stays in the repo.
+- **Full app (site, database, AI):** run `npm run build` then `npm start` on any host that runs Node 22.5+ and keeps a disk, such as Render with a persistent disk, Railway or a VPS. Set `GEMINI_API_KEY`, `DATA_DIR` (a path on that disk) and `NODE_ENV=production`.
+
 ## Backend
 
 `server/` is a [Hono](https://hono.dev) app on Node with Node's built-in SQLite (no native modules).
