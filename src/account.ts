@@ -129,7 +129,15 @@ async function refresh(): Promise<void> {
 }
 
 /** Call once at start-up. Works without a server: the app then stays on this device only. */
+/** True on a static host such as Vercel, where the Sampler server is not part of the deployment. */
+export const staticHost = __STATIC_HOST__;
+
 export async function initAccount(): Promise<void> {
+  if (staticHost) {
+    state.ready = true;
+    changed();
+    return;
+  }
   try {
     await refresh();
     if (state.user) await pull();

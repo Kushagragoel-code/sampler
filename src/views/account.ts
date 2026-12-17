@@ -1,4 +1,4 @@
-import { account, deleteAccount, redraw, signIn, signOut, signUp } from '../account';
+import { account, deleteAccount, staticHost, redraw, signIn, signOut, signUp } from '../account';
 import { h } from '../lib/dom';
 import { icon } from '../lib/icons';
 import { pageHeading, toast } from '../ui';
@@ -113,7 +113,13 @@ export function accountView(): HTMLElement {
   const body = !a.ready
     ? h('p', { class: 'muted' }, 'Checking…')
     : !a.online
-      ? h('section', { class: 'panel' }, h('p', null, 'The Sampler server is not running, so accounts are unavailable. Everything still works and saves on this device.'), h('p', { class: 'muted small' }, 'To run it: npm run dev'))
+      ? h(
+          'section',
+          { class: 'panel' },
+          h('p', null, staticHost ? 'Accounts, cloud saving and the AI features run on the Sampler server, which this online version does not include.' : 'The Sampler server is not running, so accounts are unavailable.'),
+          h('p', { class: 'muted' }, 'Everything else works, and your trials and notes save on this device.'),
+          h('p', { class: 'muted small' }, 'The full app, with the server, database and Gemini, is in the project code: run npm install, then npm run dev.'),
+        )
       : a.user
         ? signedIn()
         : signInForm();

@@ -4,7 +4,7 @@
  *  - Ask the coach about today's task (trial day)
  *  - Read my week (day seven)
  */
-import { account, redraw, setAiRemaining } from '../account';
+import { account, redraw, setAiRemaining, staticHost } from '../account';
 import { api } from '../api';
 import { getHobby } from '../data/hobbies';
 import { h } from '../lib/dom';
@@ -17,7 +17,7 @@ import { hobbyCard } from '../ui';
 function gate(what: string): HTMLElement | null {
   const a = account();
   if (!a.ready) return h('p', { class: 'muted small' }, 'Checking your account…');
-  if (!a.online) return h('p', { class: 'muted small' }, `${what} needs the Sampler server, which is not running.`);
+  if (!a.online) return h('p', { class: 'muted small' }, staticHost ? `${what} needs the Sampler server, which this online version does not include. It runs when you start the full app from the project code.` : `${what} needs the Sampler server, which is not running.`);
   if (!a.ai.enabled) return h('p', { class: 'muted small' }, `${what} is switched off: the server has no Gemini key yet.`);
   if (!a.user) {
     return h('p', { class: 'ai-gate' }, h('a', { set: { href: href('/account') } }, 'Sign in'), ` (free) to use ${what.toLowerCase()}. Your data then saves to your account too.`);
